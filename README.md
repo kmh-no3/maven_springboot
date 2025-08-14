@@ -7,33 +7,46 @@
 ```
 maven_springboot/
 ├── demo_Plain/
-│   ├── src/
-│   │   └── main/
-│   │       └── java/
-│   │           └── com/
-│   │               └── example/
-│   │                   └── plain/
-│   │                       └── Main.java
-│   └── out/
+│   └── src/
+│       └── main/
+│           └── java/
+│               └── com/
+│                   └── example/
+│                       └── plain/
+│                           └── Main.java
+├── lib/
+│   ├── jackson-core-2.17.1.jar
+│   ├── jackson-annotations-2.17.1.jar
+│   └── jackson-databind-2.17.1.jar
+├── compile.sh
+├── run.sh
 └── README.md
 ```
 
 ## 実行方法
 
-### 1. コンパイル
+### 手動コンパイル・実行（Jacksonライブラリ使用）
 ```bash
-mkdir -p demo_Plain/out
-javac -d demo_Plain/out demo_Plain/src/main/java/com/example/plain/Main.java
+# コンパイル
+./compile.sh
+
+# 実行
+./run.sh
 ```
 
-### 2. 実行
+### 手動でコマンド実行
 ```bash
-java -cp demo_Plain/out com.example.plain.Main
+# コンパイル
+mkdir -p demo_Plain/out
+javac -cp "lib/jackson-core-2.17.1.jar:lib/jackson-annotations-2.17.1.jar:lib/jackson-databind-2.17.1.jar" -d demo_Plain/out demo_Plain/src/main/java/com/example/plain/Main.java
+
+# 実行
+java -cp "demo_Plain/out:lib/jackson-core-2.17.1.jar:lib/jackson-annotations-2.17.1.jar:lib/jackson-databind-2.17.1.jar" com.example.plain.Main
 ```
 
 ### 3. アクセス
 サーバーが起動したら、以下のURLでアクセスできます：
-- http://localhost:8080/hello
+- http://localhost:8081/hello
 
 ## 機能
 
